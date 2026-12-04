@@ -59,10 +59,6 @@ class Derived(EidosModel):
     """
     Unique identifier for this derived node within the specification. Replaces the source node's root ID in the rendered subtree, and prefixes every descendant ID so multiple derivations of the same source do not collide.
     """
-    title: Optional[str] = None
-    """
-    Optional human-readable title for this derived node.
-    """
     nodeType: Literal['derived'] = 'derived'
     """
     Node type identifier. Must be 'derived'.
