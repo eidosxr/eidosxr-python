@@ -34,10 +34,6 @@ class Plot(EidosModel):
     """
     Unique identifier for this plot node within the specification. Used for referencing this node in events, interactions, and programmatic access.
     """
-    title: Optional[str] = None
-    """
-    Title of the plot
-    """
     nodeType: Literal['plot'] = 'plot'
     """
     Node type identifier. Must be 'plot' for chart nodes.

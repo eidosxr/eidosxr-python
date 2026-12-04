@@ -108,6 +108,12 @@ class Grid(EidosModel):
     """
     gridSize: GridSize
     gridLayout: Optional[List[GridLayoutItem]] = None
+    gridLabel: Optional[Union[str, List[str]]] = Field(
+        None, examples=['Forecast', ['Wave height', 'Wave period', '']]
+    )
+    """
+    Label drawn as a legend on each grid cell's border. A string labels every cell with the same text; an array gives one label per cell, in child order, and must have the same length as gridLayout (or as children when gridLayout is omitted) — an array of the wrong length is ignored with a console error. An empty string leaves that cell unlabelled; null or omitted leaves every cell unlabelled.
+    """
     responsive: Optional[List[ResponsiveItem]] = Field(
         None,
         examples=[
