@@ -82,3 +82,9 @@ addopts = "-ra -q"
 testpaths = [
     "tests"
 ]
+
+[tool.uv]
+# CI and dev resolution only; not package metadata. A universal resolve over
+# requires-python picks numcodecs 0.15.2 everywhere, which has no Python 3.14
+# wheel and no longer builds from source there (C23 `bool`).
+constraint-dependencies = ["numcodecs>=0.16; python_version >= '3.11'"]
