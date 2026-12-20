@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from enum import Enum
-from typing import Any, List, Optional, Union
+from typing import Any, List, Literal, Optional, Union
 
 from eidosxr.spec._basemodel import EidosModel
 from pydantic import ConfigDict, Field, PositiveFloat, RootModel, constr
@@ -46,7 +46,14 @@ class ValueFrom(EidosModel):
     Identifier of the runtime source. For events this is typically the source path or named event source; for selections and parameters this is the selection or parameter name.
     """
     action: Optional[str] = Field(
-        None, examples=['click', 'rightClick', 'doubleClick', 'changeMenuItem']
+        None,
+        examples=[
+            'click',
+            'rightClick',
+            'doubleClick',
+            'contextMenu',
+            'changeMenuItem',
+        ],
     )
     """
     Optional event action discriminator when kind is 'event'.
@@ -72,6 +79,21 @@ class Resolvable(EidosModel):
     valueFrom: ValueFrom
     """
     The runtime binding that supplies the value in place of a literal.
+    """
+
+
+class ContextMenuTarget(EidosModel):
+    """
+    The specification element a context menu event is about.
+    """
+
+    id: Optional[str] = None
+    """
+    The element's id in the specification.
+    """
+    nodeType: Optional[str] = None
+    """
+    The element's nodeType, e.g. 'world', 'worldlayer', 'plot', 'panel' or 'controlgroup'.
     """
 
 
@@ -161,6 +183,37 @@ class Position(EidosModel):
     right: Optional[CssSpec] = None
     """
     Offset from the right edge of the container.
+    """
+
+
+class ContextMenuEvent(EidosModel):
+    """
+    Event the renderer reports for a right-click on any element of the specification: a node, a panel, a world layer (on the map or in the layer selector), a control group or a control. It reaches panel triggers and the embedding host like any other event, so a host can open its own menu or property editor for the element. Not reported where the right button already has a function (the time control, an active drawing control).
+    """
+
+    action: Literal['contextMenu'] = 'contextMenu'
+    """
+    Event action.
+    """
+    source: str
+    """
+    Event source path of the innermost element under the pointer, e.g. '/root/children/#my-layer'. Anything inside a derived node reports the derived node.
+    """
+    pos: List[float] = Field(..., max_length=2, min_length=2)
+    """
+    Pointer position [x, y] in CSS pixels, from the top left of the renderer's viewport.
+    """
+    coordinate: Optional[List[float]] = None
+    """
+    Map position [longitude, latitude]; null outside a map.
+    """
+    object: Optional[Any] = None
+    """
+    The map feature under the pointer; null if none.
+    """
+    data: ContextMenuTarget
+    """
+    Identity of the element.
     """
 
 
