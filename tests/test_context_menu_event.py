@@ -8,7 +8,6 @@ from eidosxr.spec.common import ContextMenuEvent
 EVENT = {
     "action": "contextMenu",
     "source": "/root/children/#waves",
-    "control": None,
     "pos": [412, 230],
     "coordinate": [174.8, -41.3],
     "object": {"type": "Feature", "properties": {"a": 1}},
